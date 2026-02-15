@@ -1,0 +1,39 @@
+.fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.firework-particle {
+  position: absolute;
+  font-size: 2em;
+  animation: fireworkBurst 2s ease-out forwards;
+}
+
+@keyframes fireworkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 100px), var(--ty, 100px)) scale(0);
+  }
+}
+
+.firework-particle:nth-child(1) { --tx: 150px; --ty: -150px; }
+.firework-particle:nth-child(2) { --tx: -150px; --ty: -150px; }
+.firework-particle:nth-child(3) { --tx: 150px; --ty: 150px; }
+.firework-particle:nth-child(4) { --tx: -150px; --ty: 150px; }
+.firework-particle:nth-child(5) { --tx: 200px; --ty: 0; }
+.firework-particle:nth-child(6) { --tx: -200px; --ty: 0; }
+.firework-particle:nth-child(7) { --tx: 0; --ty: 200px; }
+.firework-particle:nth-child(8) { --tx: 0; --ty: -200px; }
+.firework-particle:nth-child(n+9) {
+  --tx: calc((sin(var(--angle, 0deg)) * 200px));
+  --ty: calc((cos(var(--angle, 0deg)) * 200px));
+}
